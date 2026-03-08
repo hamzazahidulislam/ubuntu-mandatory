@@ -527,3 +527,15 @@ Exec=/home/user/Desktop/texstudio/texstudio-4.8.7-x86_64.AppImage`
 ---
 
 `sudo apt install tmux`
+
+# When Ubuntu kernel panic how to fix it.
+
+- ## Once you have successfully booted using an older kernel:
+
+- ## Identify the broken kernel: `Run dpkg --list | grep linux-image` to find kernels, looking for those marked `iF` (installed but broken).
+
+- ## Remove the broken kernel: Use `sudo apt purge linux-image-<version>` and `sudo apt purge linux-headers-<version>` to remove the faulty version.
+
+- ## Update GRUB: Run `sudo update-grub` to ensure the menu is updated.
+
+- ## Reinstall/Update: If you still need the new version, you can try running `sudo apt update && sudo apt upgrade` to fix broken dependencies or `sudo apt install --reinstall linux-image-generic`
