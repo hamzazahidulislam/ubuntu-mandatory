@@ -542,4 +542,8 @@ Exec=/home/user/Desktop/texstudio/texstudio-4.8.7-x86_64.AppImage`
 
 - ## Download andorid studio with snap
 
-     sudo snap install android-studio --classic
+  `sudo snap install android-studio --classic`
+
+- ## Download flutter with snap
+
+  `sudo snap install flutter --classic`
