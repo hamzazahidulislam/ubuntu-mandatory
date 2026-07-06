@@ -539,3 +539,7 @@ Exec=/home/user/Desktop/texstudio/texstudio-4.8.7-x86_64.AppImage`
 - ## Update GRUB: Run `sudo update-grub` to ensure the menu is updated.
 
 - ## Reinstall/Update: If you still need the new version, you can try running `sudo apt update && sudo apt upgrade` to fix broken dependencies or `sudo apt install --reinstall linux-image-generic`
+
+- ## Download andorid studio with snap
+
+     sudo snap install android-studio --classic
