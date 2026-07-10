@@ -551,3 +551,30 @@ Exec=/home/user/Desktop/texstudio/texstudio-4.8.7-x86_64.AppImage`
 ## How to install zotero
 
 `sudo apt update && sudo apt install zotero`
+
+## Download zotero with flathub
+
+`sudo apt update
+sudo apt install flatpak`
+
+## Then add the Flathub repository:
+
+`flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo`
+
+## Now install Zotero:
+
+`flatpak install flathub org.zotero.Zotero`
+
+`flatpak run org.zotero.Zotero`
+
+## Remove 
+
+`flatpak uninstall org.zotero.Zotero`
+
+`flatpak uninstall --unused`
+
+`flatpak remotes`
+
+`flatpak remote-delete flathub`
+
+`flatpak list | grep -i zotero`
