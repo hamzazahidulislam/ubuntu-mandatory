@@ -547,3 +547,7 @@ Exec=/home/user/Desktop/texstudio/texstudio-4.8.7-x86_64.AppImage`
 - ## Download flutter with snap
 
   `sudo snap install flutter --classic`
+
+## How to install zotero
+
+`sudo apt update && sudo apt install zotero`
