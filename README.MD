@@ -342,6 +342,20 @@ https://www.cyberciti.biz/faq/ubuntu-install-vnstat-console-network-traffic-moni
      sudo smbpasswd -a $USER
      sudo nano /etc/samba/smb.conf
 
+## smb.conf
+
+     [sambashare]
+          comment = Samba on Ubuntu
+          path = /home
+          read only = no
+          browsable = yes
+
+     [pictures]
+          comment = Samba on Ubuntu
+          path = /home/$USER/pictures
+          read only = no
+          browsable = yes
+
 ## [Please follow this ubuntu doc ](https://ubuntu.com/tutorials/install-and-configure-samba#3-setting-up-samba)
 
 ## If you update samba config fil then restart samba service
@@ -567,7 +581,7 @@ sudo apt install flatpak`
 
 `flatpak run org.zotero.Zotero`
 
-## Remove 
+## Remove
 
 `flatpak uninstall org.zotero.Zotero`
 
