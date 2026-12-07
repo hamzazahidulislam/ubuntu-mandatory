@@ -592,3 +592,161 @@ sudo apt install flatpak`
 `flatpak remote-delete flathub`
 
 `flatpak list | grep -i zotero`
+
+# Automatic Ubuntu Suspend Timer
+
+This setup automatically suspends an Ubuntu machine every **5 minutes** using a `systemd` timer.
+
+## 1. Create the Suspend Service
+
+Create the service file:
+
+```bash
+sudo nano /etc/systemd/system/auto-suspend.service
+```
+
+Add:
+
+```ini
+[Unit]
+Description=Automatically suspend Ubuntu
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl suspend
+```
+
+Save and exit:
+
+- `Ctrl + O` → Enter
+- `Ctrl + X`
+
+---
+
+## 2. Create the Systemd Timer
+
+Create the timer file:
+
+```bash
+sudo nano /etc/systemd/system/auto-suspend.timer
+```
+
+Add:
+
+```ini
+[Unit]
+Description=Suspend Ubuntu every 5 minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+Unit=auto-suspend.service
+
+[Install]
+WantedBy=timers.target
+```
+
+Save and exit.
+
+---
+
+## 3. Reload Systemd
+
+Run:
+
+```bash
+sudo systemctl daemon-reload
+```
+
+---
+
+## 4. Enable the Timer
+
+Start and enable the timer:
+
+```bash
+sudo systemctl enable --now auto-suspend.timer
+```
+
+The timer will now automatically start after boot.
+
+---
+
+## 5. Check Timer Status
+
+Check whether the timer is running:
+
+```bash
+systemctl status auto-suspend.timer
+```
+
+You can also see the next scheduled execution:
+
+```bash
+systemctl list-timers auto-suspend.timer
+```
+
+Example:
+
+```text
+NEXT                         LEFT
+Mon 2026-12-07 16:35:00      4min
+```
+
+---
+
+## 6. Test the Suspend Service Manually
+
+Before waiting 5 minutes, you can test the service:
+
+```bash
+sudo systemctl start auto-suspend.service
+```
+
+**Warning:** This will immediately suspend the computer.
+
+---
+
+## 7. Disable Automatic Suspension
+
+To stop the timer:
+
+```bash
+sudo systemctl disable --now auto-suspend.timer
+```
+
+---
+
+## 8. Completely Remove the Configuration
+
+If you no longer need the automatic suspend setup:
+
+```bash
+sudo systemctl disable --now auto-suspend.timer
+```
+
+Then remove the service and timer files:
+
+```bash
+sudo rm /etc/systemd/system/auto-suspend.timer
+sudo rm /etc/systemd/system/auto-suspend.service
+```
+
+Finally reload systemd:
+
+```bash
+sudo systemctl daemon-reload
+```
+
+## Configuration Summary
+
+| Setting | Value |
+|---|---|
+| Method | systemd timer |
+| Interval | Every 5 minutes |
+| Action | Suspend Ubuntu |
+| Starts automatically | Yes |
+| Service | `auto-suspend.service` |
+| Timer | `auto-suspend.timer` |
+
+> **Note:** `OnBootSec=5min` schedules the first suspension 5 minutes after boot. `OnUnitActiveSec=5min` schedules subsequent executions based on the service activation time.
