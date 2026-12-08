@@ -750,3 +750,58 @@ sudo systemctl daemon-reload
 | Timer | `auto-suspend.timer` |
 
 > **Note:** `OnBootSec=5min` schedules the first suspension 5 minutes after boot. `OnUnitActiveSec=5min` schedules subsequent executions based on the service activation time.
+
+# Battery Conservation Mode Guide ( Laptop Ubuntu)
+
+**Yes, you can leave your Laptop plugged in continuously.** 
+
+Modern laptops use a Battery Management System (BMS) that stops sending power to the battery at 100% and runs the laptop directly off AC power. However, keeping a lithium-ion battery at 100% long-term causes gradual voltage stress. 
+
+Enabling **Conservation Mode** caps charging around **55%–80%** (depending on your firmware), protecting your battery health while staying plugged in.
+
+---
+
+## Option 1: Enable via Terminal (Quickest)
+
+Because X Vantage is Windows-only, Ubuntu 26.04.1 LTS manages this feature directly through the built-in `ideapad_laptop` Linux kernel module.
+
+### 1. Turn ON Conservation Mode
+Open your Terminal (`Ctrl + Alt + T`) and run:
+```bash
+echo 1 | sudo tee /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode
+```
+
+### 2. Verify Status
+Check if the mode is active:
+```bash
+cat /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode
+```
+* **`1`** = Conservation Mode is **ON** (charge limit active).
+* **`0`** = Conservation Mode is **OFF** (charges to 100%).
+
+### 3. Turn OFF Conservation Mode (When Traveling)
+Run the following command when you need a full 100% charge:
+```bash
+echo 0 | sudo tee /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode
+```
+
+---
+
+## Option 2: Add a GUI Toggle in Ubuntu (GNOME Extension)
+
+If you prefer a clickable switch in your top-right system menu instead of using terminal commands:
+
+1. Open the Ubuntu **App Center** and install **Extension Manager**.
+2. Launch **Extension Manager** and switch to the **Browse** tab.
+3. Search for **IdeaPad Mode** or **X Conservation Mode** and install it.
+4. A toggle switch will appear in your top-right system tray.
+
+---
+
+## Good to Know
+
+* **Persists across reboots:** Once enabled, the setting is stored directly in your laptop's embedded controller firmware, so it remains active even after restarting or shutting down.
+* **Already above the limit?** If your battery is currently above 60%–80% when you turn Conservation Mode on, it will not actively drain. Unplug your charger and use the laptop until it drops below the threshold, then plug it back in.
+* **General Battery Care:**
+  * Keep vents clear and avoid heavy gaming/rendering on soft surfaces, as heat degrades batteries faster than continuous charging.
+  * Use a surge-protected power strip to guard against sudden voltage spikes.
