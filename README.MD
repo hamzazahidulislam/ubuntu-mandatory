@@ -717,6 +717,7 @@ sudo systemctl disable --now auto-suspend.timer
 
 ---
 
+`sudo systemctl enable --now auto-suspend.timer`
 ## 8. Completely Remove the Configuration
 
 If you no longer need the automatic suspend setup:
